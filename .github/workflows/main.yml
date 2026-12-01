@@ -430,7 +430,7 @@ jobs:
           CONFIG_MTK_HWIFI_FW_BE3600=y
           CONFIG_MTK_HWIFI_FW_BE3600_20260311=y
           CONFIG_MTK_HWIFI_FW_PATH_BE3600="mediatek/mt7993"
-VENDOREOF
+          VENDOREOF
             echo "vendor block appended: $(grep -c '^CONFIG_' .config) configs total"
             for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC; do
               grep -q "^CONFIG_${k}=" .config || { echo "FATAL: ${k} missing after vendor append"; exit 1; }
