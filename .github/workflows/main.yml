@@ -243,7 +243,7 @@ jobs:
           CONFIG_WARP_VERSION="3_1"
           CONFIG_WARP_CHIPSET="mt7987"
           CONFIG_WARP_CONFIG_MODE=1
-          CONFIG_MTK_WIFI7_MT_WIFI=y
+          CONFIG_MTK_WIFI7_MT_WIFI=m
           CONFIG_MTK_WIFI7_FIRST_IF_MT7993=y
           CONFIG_MTK_WIFI7_SECOND_IF_NONE=y
           CONFIG_MTK_WIFI7_THIRD_IF_NONE=y
@@ -264,7 +264,8 @@ jobs:
           # C2000MAX: 校验 WiFi7 驱动开关没被 defconfig 吃掉
           if [ "${DEVICE}" = "nradio_c2000-max" ]; then
             for k in CONFIG_MTK_WIFI7_MT_WIFI CONFIG_MTK_WIFI7_FIRST_IF_MT7993 CONFIG_MTK_WIFI7_SUPPORT_OPENWRT; do
-              if ! grep -q "^${k}=y" .config; then
+              want=y; [ "${k}" = "CONFIG_MTK_WIFI7_MT_WIFI" ] && want=m
+              if ! grep -q "^${k}=${want}" .config; then
                 echo "FATAL: ${k} missing after defconfig"; grep -E "MTK_WIFI7_(MT_WIFI|FIRST_IF)" .config || true; exit 1
               fi
             done
