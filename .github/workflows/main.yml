@@ -236,11 +236,20 @@ jobs:
           CONFIG_PACKAGE_luci-app-mtwifi-cfg=y
           EOF
           else
-            # C2000MAX: MT7987B -> WARP v3.1 / mt7987 / config mode 1
+            # C2000MAX: MT7987B + 单颗 MT7993(双频) + WARP v3.1
+            # MTK_WIFI7_MT_WIFI 是 tristate 且无 default，defconfig 不会自动选，
+            # 不显式开会导致 mt_wifi_ap 编出空模块、mt_wifi.ko 缺失
             cat >> .config <<EOF
           CONFIG_WARP_VERSION="3_1"
           CONFIG_WARP_CHIPSET="mt7987"
           CONFIG_WARP_CONFIG_MODE=1
+          CONFIG_MTK_WIFI7_MT_WIFI=y
+          CONFIG_MTK_WIFI7_FIRST_IF_MT7993=y
+          CONFIG_MTK_WIFI7_SECOND_IF_NONE=y
+          CONFIG_MTK_WIFI7_THIRD_IF_NONE=y
+          CONFIG_MTK_WIFI7_SUPPORT_OPENWRT=y
+          CONFIG_MTK_WIFI7_DRIVER=y
+          CONFIG_MTK_WIFI7_MT_MAC=y
           EOF
           fi
 
@@ -251,6 +260,15 @@ jobs:
           fi
 
           make defconfig
+
+          # C2000MAX: 校验 WiFi7 驱动开关没被 defconfig 吃掉
+          if [ "${DEVICE}" = "nradio_c2000-max" ]; then
+            for k in CONFIG_MTK_WIFI7_MT_WIFI CONFIG_MTK_WIFI7_FIRST_IF_MT7993 CONFIG_MTK_WIFI7_SUPPORT_OPENWRT; do
+              if ! grep -q "^${k}=y" .config; then
+                echo "FATAL: ${k} missing after defconfig"; grep -E "MTK_WIFI7_(MT_WIFI|FIRST_IF)" .config || true; exit 1
+              fi
+            done
+          fi
 
           if ! grep -q '^CONFIG_KERNEL_DEBUG_INFO_BTF=y' .config; then
             echo 'ERROR: BTF is not enabled, dae would be unusable' >&2
