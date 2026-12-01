@@ -188,7 +188,7 @@ config  MTK_WIIF7_THIRD_IF_RF_OFFSET
 
 config MTK_WIFI7_MT_WIFI
 	tristate "MT WIFI7 Driver"
-	default y
+	default m
 	select MTK_WIFI7_BASIC_FUNC if MTK_WIFI7_MT_WIFI
 
 config MTK_WIFI7_MT_WIFI_PATH
