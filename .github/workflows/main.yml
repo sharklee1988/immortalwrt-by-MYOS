@@ -294,8 +294,8 @@ jobs:
           CONFIG_MTK_WIFI7_SUPPORT_OPENWRT=y
           CONFIG_MTK_WIFI7_DRIVER=y
           CONFIG_MTK_WIFI7_MT_WIFI_PATH="mt_wifi"
-          CONFIG_MTK_WIFI7_MODE_AP=m
-          CONFIG_MTK_WIFI7_MT_AP_SUPPORT=m
+          CONFIG_MTK_WIFI7_MODE_AP=y
+          CONFIG_MTK_WIFI7_MT_AP_SUPPORT=y
           CONFIG_MTK_WIFI7_UNIFIED_COMMAND=y
           CONFIG_MTK_WIFI7_DOT11_N_SUPPORT=y
           CONFIG_MTK_WIFI7_DOT11_AX_SUPPORT=y
@@ -439,7 +439,7 @@ jobs:
           CONFIG_PACKAGE_kmod-mac80211=y
           PKGEOF
             echo "vendor block appended: $(grep -c '^CONFIG_' .config) configs total"
-            for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC PACKAGE_kmod-mac80211 PACKAGE_kmod-cfg80211; do
+            for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_MODE_AP MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC PACKAGE_kmod-mac80211 PACKAGE_kmod-cfg80211; do
               grep -q "^CONFIG_${k}=" .config || { echo "FATAL: ${k} missing after vendor append"; exit 1; }
             done
             grep -E "^CONFIG_MTK_WIFI7_(MT_WIFI|MT_AP_SUPPORT|FIRST_IF_MT7993|SECOND_IF_MT7993|CHIP_MT7993|SKU_TYPE)=" .config
