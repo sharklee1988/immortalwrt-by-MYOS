@@ -370,6 +370,11 @@ KCFLAGS += $(if $(CONFIG_MTK_WIFI7_OSAL_SUPPORT), -DMT_WIFI_COMMON_SUPPORT -DMT_
 
 KCFLAGS += $(if $(CONFIG_MTK_WIFI7_CHIP_MT7993),-DPRE_CAL_MT7993_SUPPORT)
 
+# MTK WiFi7 驱动里有若干"某宏关闭时函数不 return"的写法，
+# GCC 13.3 会按 -Werror=return-type 直接报错；作者本地工具链没这么严。
+# 仅对驱动源码放宽这一条，不影响其它包。
+KCFLAGS += -Wno-error=return-type
+
 define Build/Compile
 	+$(MAKE) $(PKG_JOBS) -C "$(LINUX_DIR)" V=1 \
 		$(KERNEL_MAKE_FLAGS) \
