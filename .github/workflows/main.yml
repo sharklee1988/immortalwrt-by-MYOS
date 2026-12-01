@@ -271,6 +271,23 @@ jobs:
             done
           fi
 
+          # ---- MTK vendor 变量（config.in 里没有，但 mt_wifi7 的 PKG_KCONFIG 会读）----
+          # 必须在 make defconfig 之后追加，否则被 kconfig 当未知符号清理掉。
+          # 缺 AP_SUPPORT 会让 _RTMP_ADAPTER 没有 ApCfg 成员，ap_cfg.c 直接编不过。
+          if [ "${DEVICE}" = "nradio_c2000-max" ]; then
+            cat >> .config <<EOF
+          CONFIG_MTK_WIFI7_AP_SUPPORT=y
+          CONFIG_MTK_WIFI7_RT_FIRST_CARD=y
+          CONFIG_MTK_WIFI7_WIFI_DRIVER=y
+          CONFIG_MTK_WIFI7_WIFI_BASIC_FUNC=y
+          CONFIG_MTK_WIFI7_WIFI_MODE_AP=y
+          EOF
+            for k in AP_SUPPORT RT_FIRST_CARD WIFI_DRIVER WIFI_BASIC_FUNC WIFI_MODE_AP; do
+              grep -q "^CONFIG_MTK_WIFI7_${k}=y" .config || { echo "FATAL: vendor var ${k} missing"; exit 1; }
+            done
+            echo "vendor vars ok:"; grep "^CONFIG_MTK_WIFI7_\(AP_SUPPORT\|RT_FIRST_CARD\|WIFI_DRIVER\|WIFI_BASIC_FUNC\|WIFI_MODE_AP\)=" .config
+          fi
+
           if ! grep -q '^CONFIG_KERNEL_DEBUG_INFO_BTF=y' .config; then
             echo 'ERROR: BTF is not enabled, dae would be unusable' >&2
             exit 1
