@@ -56,6 +56,7 @@ endif
 
 choice
 	prompt "Choose First WiFi7 Interface"
+	default MTK_WIFI7_FIRST_IF_MT7993
 	config MTK_WIFI7_FIRST_IF_NONE
 	bool "None"
 
@@ -187,6 +188,7 @@ config  MTK_WIIF7_THIRD_IF_RF_OFFSET
 
 config MTK_WIFI7_MT_WIFI
 	tristate "MT WIFI7 Driver"
+	default y
 	select MTK_WIFI7_BASIC_FUNC if MTK_WIFI7_MT_WIFI
 
 config MTK_WIFI7_MT_WIFI_PATH
