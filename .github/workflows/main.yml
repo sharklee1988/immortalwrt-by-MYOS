@@ -431,8 +431,15 @@ jobs:
           CONFIG_MTK_HWIFI_FW_BE3600_20260311=y
           CONFIG_MTK_HWIFI_FW_PATH_BE3600="mediatek/mt7993"
           VENDOREOF
+            # 关键：vendor 变量是 defconfig 之后追加的，此时包依赖树已算完，
+            # MTK_WIFI7_CFG80211_SUPPORT=y 不会自动拉起 kmod-cfg80211。
+            # 缺 mac80211-backport/backport/autoconf.h 会让 wifi_osal 直接编不过，必须显式选。
+            cat >> .config <<'PKGEOF'
+          CONFIG_PACKAGE_kmod-cfg80211=y
+          CONFIG_PACKAGE_kmod-mac80211=y
+          PKGEOF
             echo "vendor block appended: $(grep -c '^CONFIG_' .config) configs total"
-            for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC; do
+            for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC PACKAGE_kmod-mac80211 PACKAGE_kmod-cfg80211; do
               grep -q "^CONFIG_${k}=" .config || { echo "FATAL: ${k} missing after vendor append"; exit 1; }
             done
             grep -E "^CONFIG_MTK_WIFI7_(MT_WIFI|MT_AP_SUPPORT|FIRST_IF_MT7993|SECOND_IF_MT7993|CHIP_MT7993|SKU_TYPE)=" .config
