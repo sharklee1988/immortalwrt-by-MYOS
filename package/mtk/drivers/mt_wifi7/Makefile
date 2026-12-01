@@ -379,6 +379,7 @@ define Build/Compile
 	+$(MAKE) $(PKG_JOBS) -C "$(LINUX_DIR)" V=1 \
 		$(KERNEL_MAKE_FLAGS) \
 		M="$(PKG_BUILD_DIR)/wifi_osal" \
+		TARGET=LINUX \
 		LINUX_DIR="$(KERNEL_BUILD_DIR)" \
 		NOSTDINC_FLAGS="$(NOSTDINC_FLAGS)" \
 		KCFLAGS="$(KCFLAGS)" \
@@ -386,6 +387,7 @@ define Build/Compile
 	+$(MAKE) $(PKG_JOBS) -C "$(LINUX_DIR)" V=1 \
 		$(KERNEL_MAKE_FLAGS) \
 		M="$(PKG_BUILD_DIR)/mt_wifi_ap" \
+		TARGET=LINUX \
 		LINUX_DIR="$(KERNEL_BUILD_DIR)" \
 		KBUILD_EXTRA_SYMBOLS="$(PKG_BUILD_DIR)/wifi_osal/Module.symvers" \
 		$(foreach c, $(PKG_KCONFIG),$(if $(CONFIG_MTK_WIFI7_$c),CONFIG_$(c)=$(CONFIG_MTK_WIFI7_$(c)))) \
