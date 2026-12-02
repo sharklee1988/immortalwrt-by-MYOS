@@ -2206,7 +2206,7 @@ static void *mt_cfg80211_find_chan(
 	if (!mt_priv)
 		return NULL;
 #if (KERNEL_VERSION(5, 19, 2) <= LINUX_VERSION_CODE) || defined(BACKPORT_NOSTDINC)
-	chandef = wdev_chandef(wl_dev, 0);
+	chandef = &(wl_dev->links[0].chandef);
 #else
 	chandef = &wl_dev->chandef;
 #endif
