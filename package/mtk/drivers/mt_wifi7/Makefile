@@ -393,7 +393,7 @@ define Build/Compile
 		M="$(PKG_BUILD_DIR)/mt_wifi_ap" \
 		TARGET=LINUX \
 		LINUX_DIR="$(KERNEL_BUILD_DIR)" \
-		KBUILD_EXTRA_SYMBOLS="$(PKG_BUILD_DIR)/wifi_osal/Module.symvers" \
+		KBUILD_EXTRA_SYMBOLS="$(PKG_BUILD_DIR)/wifi_osal/Module.symvers $(wildcard $(KERNEL_BUILD_DIR)/mac80211-*/backports-*/Module.symvers)" \
 		$(foreach c, $(PKG_KCONFIG),$(if $(CONFIG_MTK_WIFI7_$c),CONFIG_$(c)=$(CONFIG_MTK_WIFI7_$(c)))) \
 		NOSTDINC_FLAGS="$(NOSTDINC_FLAGS)" \
 	 	KCFLAGS="$(KCFLAGS)" \
