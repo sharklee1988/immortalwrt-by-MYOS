@@ -368,7 +368,7 @@ VOID *CFG80211_FindChan(struct _RTMP_ADAPTER *pAd, UCHAR chan_id)
 	pCfg80211_CB = pAd->pCfg80211_CB;
 
 #if defined(CFG_CFG80211_VERSION) && (KERNEL_VERSION(6, 1, 0) <= CFG_CFG80211_VERSION)
-	chandef = &(pCfg80211_CB->pCfg80211_Wdev->links[0].chandef);
+	chandef = &(pCfg80211_CB->pCfg80211_Wdev->links[0].ap.chandef);
 #else
 	chandef = &pCfg80211_CB->pCfg80211_Wdev->chandef;
 #endif /* CFG_CFG80211_VERSION */
