@@ -792,7 +792,7 @@ VOID operate_loader_phy(struct wifi_dev *wdev, struct freq_cfg *cfg)
 #ifdef RT_CFG80211_SUPPORT
 	if (!ad->CommonCfg.wifi_cert) {
 #if defined(CFG_CFG80211_VERSION) && (KERNEL_VERSION(6, 1, 0) <= CFG_CFG80211_VERSION)
-		struct cfg80211_chan_def *chandef = wdev_chandef(ad->pCfg80211_CB->pCfg80211_Wdev, 0);
+		struct cfg80211_chan_def *chandef = &(ad->pCfg80211_CB->pCfg80211_Wdev->links[0].chandef);
 #else
 		struct cfg80211_chan_def *chandef = &ad->pCfg80211_CB->pCfg80211_Wdev->chandef;
 #endif /* CFG_CFG80211_VERSION */
