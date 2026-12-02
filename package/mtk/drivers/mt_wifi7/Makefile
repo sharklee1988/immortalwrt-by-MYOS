@@ -374,6 +374,10 @@ KCFLAGS += $(if $(CONFIG_MTK_WIFI7_CHIP_MT7993),-DPRE_CAL_MT7993_SUPPORT)
 # GCC 13.3 会按 -Werror=return-type 直接报错；作者本地工具链没这么严。
 # 仅对驱动源码放宽这一条，不影响其它包。
 KCFLAGS += -Wno-error=return-type
+# cfg80211 API 版本码：mac80211 backport 是 6.12.6 (KERNEL_VERSION(6,12,6)=396294)。
+# 驱动里 be_phy.c 等用 #if CFG_CFG80211_VERSION 分流新旧 API，未定义时会退到 5.x 的
+# 老签名（wdev->chandef / 2 参数 ch_switch_notify），在 6.6 内核 + 6.12 backport 下编译不过。
+KCFLAGS += -DCFG_CFG80211_VERSION=396294
 
 define Build/Compile
 	+$(MAKE) $(PKG_JOBS) -C "$(LINUX_DIR)" V=1 \
