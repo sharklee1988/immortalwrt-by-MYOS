@@ -418,7 +418,7 @@ void mt_os_pkt_send(void *skb_, void *napi, int *pSend)
 		if (in_interrupt())
 			netif_rx(skb);
 		else
-			netif_rx_ni(skb);
+			netif_rx(skb);
 #else
 		netif_rx(skb);
 #endif /* CONFIG_NETIF_RX_DISPATCH */
@@ -449,7 +449,7 @@ void mt_os_802_11_radiotap_packet(
 #if (KERNEL_VERSION(5, 18, 0) <= LINUX_VERSION_CODE)
 	netif_receive_skb(pOSPkt);
 #else
-	netif_rx_ni(pOSPkt);
+	netif_rx(pOSPkt);
 #endif
 }
 EXPORT_SYMBOL(mt_os_802_11_radiotap_packet);
