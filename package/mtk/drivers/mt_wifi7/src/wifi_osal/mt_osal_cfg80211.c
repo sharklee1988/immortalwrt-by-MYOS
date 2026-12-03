@@ -3397,7 +3397,7 @@ static void mt_cfg80211_trigger_garp_for_sta(struct net_device *pNdev, unsigned 
 		MT_DEBUG_TRACE("garp create success for sta("MACSTR") connected to bss-%s\n",
 			MAC2STR(sta_mac), pNdev->name);
 		eth_type_trans(skb, skb->dev);
-		netif_rx_ni(skb);
+		netif_rx(skb);
 	} else {
 		MT_DEBUG_TRACE("garp create fail\n");
 	}
