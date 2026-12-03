@@ -446,6 +446,9 @@ jobs:
           # crypto kmod 依赖链深（ctr→seqiv→..., ghash→gf128），一次性全开
           sed -i 's/^# \(CONFIG_PACKAGE_kmod-crypto-[A-Za-z0-9_-]*\) is not set/\1=y/' .config
           grep -c '^CONFIG_PACKAGE_kmod-crypto-.*=y' .config
+          sed -i 's/^CONFIG_PACKAGE_kmod-crypto-hw-\([A-Za-z0-9_-]*\)=y/# CONFIG_PACKAGE_kmod-crypto-hw-\1 is not set/' .config
+          sed -i 's/^CONFIG_PACKAGE_kmod-crypto-dev-\([A-Za-z0-9_-]*\)=y/# CONFIG_PACKAGE_kmod-crypto-dev-\1 is not set/' .config
+          sed -i 's/^CONFIG_PACKAGE_kmod-crypto-engine=y/# CONFIG_PACKAGE_kmod-crypto-engine is not set/' .config
             echo "vendor block appended: $(grep -c '^CONFIG_' .config) configs total"
             for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_MODE_AP MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC PACKAGE_kmod-mac80211 PACKAGE_kmod-cfg80211; do
               grep -q "^CONFIG_${k}=" .config || { echo "FATAL: ${k} missing after vendor append"; exit 1; }
