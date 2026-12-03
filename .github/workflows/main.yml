@@ -439,6 +439,9 @@ jobs:
           CONFIG_PACKAGE_kmod-mac80211=y
           CONFIG_PACKAGE_iw=y
           CONFIG_PACKAGE_wireless-regdb=y
+          CONFIG_PACKAGE_kmod-crypto-cmac=y
+          CONFIG_PACKAGE_kmod-crypto-ccm=y
+          CONFIG_PACKAGE_kmod-crypto-gcm=y
           PKGEOF
             echo "vendor block appended: $(grep -c '^CONFIG_' .config) configs total"
             for k in MTK_WIFI7_MT_WIFI MTK_WIFI7_MT_AP_SUPPORT MTK_WIFI7_MODE_AP MTK_WIFI7_FIRST_IF_MT7993 MTK_WIFI7_SECOND_IF_MT7993 MTK_WIFI7_MT_MAC PACKAGE_kmod-mac80211 PACKAGE_kmod-cfg80211; do
